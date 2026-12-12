@@ -1,0 +1,9 @@
+{
+  "name": "Материалы — Мастер PDF",
+  "short_name": "Мастер PDF",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#f6f8fb",
+  "icons": []
+}

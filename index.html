@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fb">
+<meta name="description" content="Личная мастерская учебных материалов и PDF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Материалы — Мастер PDF</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="На главную"><span class="brand-mark">М</span><span><b>МАТЕРИАЛЫ</b><small>МАСТЕР PDF · ВЕРСИЯ 1.1</small></span></a>
+  <span class="local-status"><i></i> Локальное хранение</span>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</p><h1>Твоя учебная мастерская.</h1><p>Храни материалы, работай с изображениями и собирай документы для печати.</p></div>
+    <div class="hero-symbol">∑</div>
+  </section>
+
+  <section class="quick-actions">
+    <label class="action-card primary" for="uploadInput"><span class="action-icon">＋</span><b>Добавить материалы</b><small>Фото, сканы, PDF</small></label>
+    <button class="action-card" id="createNote"><span class="action-icon">✎</span><b>Новая заметка</b><small>Теория, условие, формулы</small></button>
+    <button class="action-card" id="backupBtn"><span class="action-icon">⇧</span><b>Резервная копия</b><small>Сохранить библиотеку</small></button>
+    <button class="action-card" id="restoreBtn"><span class="action-icon">⇩</span><b>Восстановить</b><small>Загрузить копию</small></button>
+    <input id="uploadInput" type="file" accept="image/*,application/pdf" multiple hidden>
+    <input id="restoreInput" type="file" accept=".json,application/json" hidden>
+  </section>
+
+  <section class="library-section">
+    <div class="section-heading"><div><p class="eyebrow">ЛИЧНАЯ КОЛЛЕКЦИЯ</p><h2>Библиотека</h2></div><span id="itemCount" class="count">0 материалов</span></div>
+    <div class="library-tools"><input id="searchInput" type="search" placeholder="Поиск по названию и заметкам…"><select id="typeFilter" aria-label="Фильтр материалов"><option value="all">Все материалы</option><option value="image">Изображения</option><option value="pdf">PDF</option><option value="note">Заметки</option></select></div>
+    <div id="libraryGrid" class="library-grid"><div class="empty-state"><div>▤</div><b>Библиотека пока пуста</b><p>Добавь фотографию, скан или учебник в PDF.</p></div></div>
+  </section>
+
+  <section class="privacy-note"><b>Локальное хранение и приватность</b><p>Файлы сохраняются в памяти браузера на этом устройстве. Между iPhone и компьютером автоматической синхронизации нет: для переноса используй резервную копию. Интеллектуальный анализ через интернет пока не подключён и не отправляет твои файлы никуда.</p></section>
+</main>
+
+<dialog id="noteDialog" class="modal">
+<form id="noteForm" method="dialog">
+  <div class="modal-head"><div><p class="eyebrow">ЛИЧНАЯ БИБЛИОТЕКА</p><h2>Новая заметка</h2></div><button type="button" class="icon-button" data-close="noteDialog">×</button></div>
+  <label>Название<input id="noteName" required maxlength="140" placeholder="Например, Теорема о биссектрисе"></label>
+  <label>Содержание<textarea id="noteBody" rows="7" placeholder="Запиши теорию, условие задачи или замечания…"></textarea></label>
+  <div class="modal-actions"><button type="button" class="button secondary" data-close="noteDialog">Отмена</button><button class="button" type="submit">Сохранить</button></div>
+</form>
+</dialog>
+
+<dialog id="viewerDialog" class="modal viewer-modal">
+  <div class="viewer">
+    <div class="modal-head"><div><p class="eyebrow" id="viewerKind">ПРОСМОТР</p><h2 id="viewerTitle">Материал</h2></div><button type="button" class="icon-button" data-close="viewerDialog">×</button></div>
+    <div id="viewerContent" class="viewer-content"></div>
+    <div id="imageTools" class="image-tools" hidden>
+      <div class="protected"><b>🔒 Оригинал защищён.</b> Все инструменты работают с отдельной рабочей копией. Без команды исходник не меняется.</div>
+      <div class="tool-group">
+        <span class="tool-label">Инструмент</span>
+        <div class="tool-buttons">
+          <button type="button" class="tool active" data-tool="pen">Карандаш</button>
+          <button type="button" class="tool" data-tool="line">Прямая</button>
+          <button type="button" class="tool" data-tool="eraser">Ластик штрихов</button>
+        </div>
+      </div>
+      <div class="tool-options">
+        <label>Цвет <input type="color" id="strokeColor" value="#1682d4"></label>
+        <label>Толщина <input type="range" id="strokeWidth" min="1" max="18" value="3"></label>
+        <label class="check-label"><input type="checkbox" id="showOriginal" checked> Показывать оригинал под рабочим слоем</label>
+      </div>
+      <div class="tool-buttons action-tools">
+        <button type="button" class="button secondary" id="undoBtn">Отменить</button>
+        <button type="button" class="button secondary" id="redoBtn">Повторить</button>
+        <button type="button" class="button secondary" id="clearMarksBtn">Убрать все мои штрихи</button>
+      </div>
+      <div class="tool-buttons action-tools">
+        <button type="button" class="button" id="saveCopyBtn">Сохранить отдельную копию</button>
+        <button type="button" class="button secondary" id="downloadCopyBtn">Скачать PNG</button>
+        <button type="button" class="button secondary" id="printCopyBtn">Печать / PDF</button>
+      </div>
+      <p class="small-note">Ластик удаляет только штрихи, добавленные в этом редакторе, а не пиксели оригинала. Обрезка и автоматическое восстановление пока не реализованы.</p>
+    </div>
+    <div id="noteViewer" class="note-viewer" hidden></div>
+    <div class="modal-actions"><button type="button" class="button secondary" id="closeViewerBottom">Закрыть</button></div>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body></html>
